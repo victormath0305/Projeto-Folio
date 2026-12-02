@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Linkedin } from 'lucide-react';
+import { ArrowUpRight, HardDrive, Linkedin, Lock, ShieldCheck } from 'lucide-react';
 import { AppRouteView, PublicGuideSlug } from '../../services/seoService';
 import { ResumeTemplateId } from '../../types/resume';
 
@@ -236,6 +236,82 @@ export const Footer: React.FC<FooterProps> = ({
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Faixa de Selos de Segurança e Privacidade Verificáveis */}
+        <div
+          className="border-t border-ivory/15 px-4 sm:px-8 py-6 bg-ivory/[0.03]"
+          aria-label="Selos de segurança e privacidade do FOLIO"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-vermilion">
+              Segurança &amp; Privacidade Verificadas
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-paper/60">
+              Proteção técnica ativa em todas as páginas
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {/* Selo 1: HTTPS / SSL + HSTS */}
+            <div className="border border-ivory/15 bg-ink/60 px-3.5 py-3 flex items-start gap-3">
+              <Lock className="w-4 h-4 text-vermilion shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ivory font-medium">
+                  Conexão SSL / HTTPS
+                </div>
+                <p className="text-[11px] text-paper/75 leading-snug mt-0.5">
+                  Criptografia TLS com HSTS e cabeçalhos CSP ativos.
+                </p>
+              </div>
+            </div>
+
+            {/* Selo 2: Privacidade Local LGPD */}
+            <div className="border border-ivory/15 bg-ink/60 px-3.5 py-3 flex items-start gap-3">
+              <HardDrive className="w-4 h-4 text-vermilion shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ivory font-medium">
+                  Privacidade Local (LGPD)
+                </div>
+                <p className="text-[11px] text-paper/75 leading-snug mt-0.5">
+                  Seus dados ficam 100% no seu navegador, sem banco remoto.
+                </p>
+              </div>
+            </div>
+
+            {/* Selo 3: Proteção de Arquivos e Fotos */}
+            <div className="border border-ivory/15 bg-ink/60 px-3.5 py-3 flex items-start gap-3">
+              <ShieldCheck className="w-4 h-4 text-vermilion shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ivory font-medium">
+                  Fotos Sem EXIF / GPS
+                </div>
+                <p className="text-[11px] text-paper/75 leading-snug mt-0.5">
+                  Validação real de imagem e remoção automática de metadados.
+                </p>
+              </div>
+            </div>
+
+            {/* Selo 4: Google Safe Browsing (verificação pública real) */}
+            <a
+              href="https://transparencyreport.google.com/safe-browsing/search?url=foliocurriculo.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Verificar status de segurança do FOLIO no Google Safe Browsing"
+              className="border border-ivory/15 bg-ink/60 px-3.5 py-3 flex items-start gap-3 transition-colors hover:border-vermilion/80 hover:bg-ivory/5 group"
+            >
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ivory font-medium inline-flex items-center gap-1 group-hover:text-vermilion transition-colors">
+                  <span>Google Safe Browsing</span>
+                  <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </div>
+                <p className="text-[11px] text-paper/75 leading-snug mt-0.5">
+                  Domínio limpo · Conferir relatório oficial do Google.
+                </p>
+              </div>
+            </a>
           </div>
         </div>
 
