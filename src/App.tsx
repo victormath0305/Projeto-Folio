@@ -10,6 +10,7 @@ import { TemplateInspectorModal } from './components/modals/TemplateInspectorMod
 import { LegalModal } from './components/modals/LegalModal';
 import { ResumeEditorView } from './components/editor/ResumeEditorView';
 import { PublicModelsPage } from './components/pages/PublicModelsPage';
+import { PublicGuidesHubPage } from './components/pages/PublicGuidesHubPage';
 import { PublicGuidePage } from './components/pages/PublicGuidePage';
 import { PublicLegalPage } from './components/pages/PublicLegalPage';
 import { SupportPixPage } from './components/pages/SupportPixPage';
@@ -20,6 +21,7 @@ import { storageService } from './services/storageService';
 import {
   applyRouteSEOMetadata,
   AppRouteView,
+  EditorialArticleSlug,
   PublicGuideSlug,
   PublicLegalSlug,
 } from './services/seoService';
@@ -31,12 +33,23 @@ import {
   WorkspacePreferences,
 } from './types/resume';
 
-const PUBLIC_GUIDE_SLUGS: PublicGuideSlug[] = [
-  'modelos-de-curriculo',
+const EDITORIAL_ARTICLE_SLUGS: EditorialArticleSlug[] = [
   'curriculo-primeiro-emprego',
   'curriculo-sem-experiencia',
   'como-fazer-um-curriculo',
   'curriculo-profissional',
+  'objetivo-profissional-curriculo',
+  'curriculo-jovem-aprendiz',
+  'curriculo-para-estagio',
+  'curriculo-ats',
+  'erros-no-curriculo',
+  'como-enviar-curriculo-email-whatsapp',
+];
+
+const PUBLIC_GUIDE_SLUGS: PublicGuideSlug[] = [
+  'guias',
+  'modelos-de-curriculo',
+  ...EDITORIAL_ARTICLE_SLUGS,
 ];
 
 const PUBLIC_LEGAL_SLUGS: PublicLegalSlug[] = [
@@ -77,13 +90,17 @@ function resolveViewFromLocation(): AppRouteView {
   return 'landing';
 }
 
-export function App() {
+export interface AppProps {
+  initialView?: AppRouteView;
+}
+
+export function App({ initialView }: AppProps = {}) {
   const [preferences, setPreferences] = useState<WorkspacePreferences>(() =>
     storageService.loadPreferences()
   );
 
   const [activeView, setActiveView] = useState<AppRouteView>(() =>
-    resolveViewFromLocation()
+    initialView ?? resolveViewFromLocation()
   );
 
   // Estado do Inspetor de Documento A4 em Escala Ampliada
@@ -102,6 +119,7 @@ export function App() {
   // Atualiza dinamicamente SEO (<title>, meta description, canonical, robots, OpenGraph e JSON-LD)
   useEffect(() => {
     const meta = applyRouteSEOMetadata(activeView);
+    analyticsService.ensureGoogleAnalyticsLoaded();
     analyticsService.trackEvent('page_view', { route: meta.path });
 
     // Inicializa a tag oficial de Ad Blocking Recovery (Funding Choices) quando configurada no ambiente;
@@ -305,13 +323,20 @@ export function App() {
               </>
             )}
 
-            {(activeView === 'curriculo-primeiro-emprego' ||
-              activeView === 'curriculo-sem-experiencia' ||
-              activeView === 'como-fazer-um-curriculo' ||
-              activeView === 'curriculo-profissional') && (
+            {activeView === 'guias' && (
+              <>
+                <PublicGuidesHubPage
+                  onNavigateToRoute={handleNavigateToRoute}
+                  onStartEditor={() => handleOpenEditor()}
+                />
+                <EditorialAdSlot placement="content" activeView={activeView} />
+              </>
+            )}
+
+            {EDITORIAL_ARTICLE_SLUGS.includes(activeView as EditorialArticleSlug) && (
               <>
                 <PublicGuidePage
-                  slug={activeView}
+                  slug={activeView as EditorialArticleSlug}
                   onStartEditorWithConfig={(tpl, firstJob) => {
                     handleSelectTemplate(tpl);
                     handleOpenEditor(tpl, firstJob);

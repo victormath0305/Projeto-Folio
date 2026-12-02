@@ -116,6 +116,7 @@ export const analyticsService = {
 
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
+      send_page_view: false,
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -141,9 +142,16 @@ export const analyticsService = {
     payload: SafeAnalyticsPayload = {}
   ): void {
     if (!this.hasConsent()) return;
+    this.ensureGoogleAnalyticsLoaded();
 
     const sanitizedParams: Record<string, string | number | boolean> = {};
-    if (payload.route) sanitizedParams.route = String(payload.route).slice(0, 64);
+    if (payload.route) {
+      const cleanRoute = String(payload.route).slice(0, 64);
+      sanitizedParams.route = cleanRoute;
+      if (eventName === 'page_view') {
+        sanitizedParams.page_path = cleanRoute;
+      }
+    }
     if (payload.templateId) {
       sanitizedParams.template_id = String(payload.templateId).slice(0, 32);
     }

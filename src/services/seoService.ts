@@ -1,11 +1,21 @@
 import { SITE_CONFIG } from '../config/siteConfig';
 
-export type PublicGuideSlug =
-  | 'modelos-de-curriculo'
+export type EditorialArticleSlug =
   | 'curriculo-primeiro-emprego'
   | 'curriculo-sem-experiencia'
   | 'como-fazer-um-curriculo'
-  | 'curriculo-profissional';
+  | 'curriculo-profissional'
+  | 'objetivo-profissional-curriculo'
+  | 'curriculo-jovem-aprendiz'
+  | 'curriculo-para-estagio'
+  | 'curriculo-ats'
+  | 'erros-no-curriculo'
+  | 'como-enviar-curriculo-email-whatsapp';
+
+export type PublicGuideSlug =
+  | 'guias'
+  | 'modelos-de-curriculo'
+  | EditorialArticleSlug;
 
 export type PublicLegalSlug = 'privacidade' | 'termos-de-uso' | 'contato' | 'apoie';
 
@@ -237,6 +247,131 @@ export const ROUTE_SEO_CONFIG: Record<AppRouteView, RouteSEOMetadata> = {
       inLanguage: 'pt-BR',
       author: { '@type': 'Organization', name: 'FOLIO' },
       url: `${BASE_ORIGIN}/curriculo-profissional`,
+    },
+  },
+  guias: {
+    view: 'guias',
+    path: '/guias',
+    title: 'Guias de Currículo e Carreira: 10 Manuais Práticos Gratuitos | FOLIO',
+    description:
+      'Acesse 10 guias práticos e gratuitos sobre como fazer currículo, objetivo profissional, jovem aprendiz, estágio, triagem ATS, erros a evitar e envio por e-mail ou WhatsApp.',
+    canonicalUrl: `${BASE_ORIGIN}/guias`,
+    robots: 'index, follow',
+    ogType: 'website',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Central de Guias Editoriais de Currículo — FOLIO',
+      inLanguage: 'pt-BR',
+      url: `${BASE_ORIGIN}/guias`,
+    },
+  },
+  'objetivo-profissional-curriculo': {
+    view: 'objetivo-profissional-curriculo',
+    path: '/objetivo-profissional-curriculo',
+    title: 'Objetivo Profissional no Currículo: 30 Exemplos Prontos por Área | FOLIO',
+    description:
+      'Veja 30 exemplos prontos de objetivo profissional para currículo separados por área: administrativo, vendas, TI, saúde, logística, estágio, primeiro emprego e liderança.',
+    canonicalUrl: `${BASE_ORIGIN}/objetivo-profissional-curriculo`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Objetivo Profissional no Currículo: 30 Exemplos Prontos por Área',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/objetivo-profissional-curriculo`,
+    },
+  },
+  'curriculo-jovem-aprendiz': {
+    view: 'curriculo-jovem-aprendiz',
+    path: '/curriculo-jovem-aprendiz',
+    title: 'Currículo Jovem Aprendiz: Como Fazer, O Que Colocar e Modelo Grátis | FOLIO',
+    description:
+      'Guia completo de currículo para Jovem Aprendiz (14 a 24 anos): estrutura ideal em 1 página, exemplos de objetivo, escolaridade, cursos gratuitos e modelo em PDF grátis.',
+    canonicalUrl: `${BASE_ORIGIN}/curriculo-jovem-aprendiz`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Currículo para Jovem Aprendiz: Guia Completo e Exemplos Prontos',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/curriculo-jovem-aprendiz`,
+    },
+  },
+  'curriculo-para-estagio': {
+    view: 'curriculo-para-estagio',
+    path: '/curriculo-para-estagio',
+    title: 'Currículo para Estágio: Como Destacar Faculdade, Cursos e Projetos | FOLIO',
+    description:
+      'Aprenda como fazer um currículo para estágio universitário ou técnico: ordem ideal das seções, turno disponível, projetos acadêmicos, monitoria e modelo PDF gratuito.',
+    canonicalUrl: `${BASE_ORIGIN}/curriculo-para-estagio`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Currículo para Estágio: Como Destacar Faculdade e Projetos Acadêmicos',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/curriculo-para-estagio`,
+    },
+  },
+  'curriculo-ats': {
+    view: 'curriculo-ats',
+    path: '/curriculo-ats',
+    title: 'Currículo Compatível com ATS: Como Passar na Triagem Automática | FOLIO',
+    description:
+      'Entenda como funcionam os sistemas ATS (Gupy, Greenhouse, Workday) e saiba como formatar seu currículo em PDF com texto selecionável e palavras-chave corretas.',
+    canonicalUrl: `${BASE_ORIGIN}/curriculo-ats`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Currículo Compatível com ATS: Guia Prático para Passar na Triagem Automática',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/curriculo-ats`,
+    },
+  },
+  'erros-no-curriculo': {
+    view: 'erros-no-curriculo',
+    path: '/erros-no-curriculo',
+    title: 'O Que Não Colocar no Currículo: 12 Erros que Eliminam Candidatos | FOLIO',
+    description:
+      'Checklist prático dos erros mais comuns no currículo: dados pessoais desnecessários, foto inadequada, frases clichês, arquivos pesados e como corrigir antes de enviar.',
+    canonicalUrl: `${BASE_ORIGIN}/erros-no-curriculo`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'O Que Não Colocar no Currículo: Checklist de Revisão Profissional',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/erros-no-curriculo`,
+    },
+  },
+  'como-enviar-curriculo-email-whatsapp': {
+    view: 'como-enviar-curriculo-email-whatsapp',
+    path: '/como-enviar-curriculo-email-whatsapp',
+    title: 'Como Enviar Currículo por E-mail e WhatsApp (Modelos de Mensagem) | FOLIO',
+    description:
+      'Veja modelos prontos de assunto, texto de corpo de e-mail e mensagem profissional de WhatsApp para enviar seu currículo em PDF sem cometer erros básicos.',
+    canonicalUrl: `${BASE_ORIGIN}/como-enviar-curriculo-email-whatsapp`,
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Como Enviar Currículo por E-mail e WhatsApp Profissionalmente',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: 'FOLIO' },
+      url: `${BASE_ORIGIN}/como-enviar-curriculo-email-whatsapp`,
     },
   },
   privacidade: {

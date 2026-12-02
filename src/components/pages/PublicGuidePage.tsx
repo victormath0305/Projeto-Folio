@@ -2,12 +2,12 @@ import React from 'react';
 import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { EDITORIAL_GUIDES } from '../../data/editorialGuides';
 import { TEMPLATE_CATALOG } from '../../data/sampleResumes';
-import { PublicGuideSlug } from '../../services/seoService';
+import { EditorialArticleSlug, PublicGuideSlug } from '../../services/seoService';
 import { ResumeDocument, ResumeTemplateId } from '../../types/resume';
 import { A4DocumentRenderer } from '../resume-templates/A4DocumentRenderer';
 
 interface PublicGuidePageProps {
-  slug: Exclude<PublicGuideSlug, 'modelos-de-curriculo'>;
+  slug: EditorialArticleSlug;
   onStartEditorWithConfig: (
     templateId: ResumeTemplateId,
     firstJobMode?: boolean
@@ -33,10 +33,17 @@ export const PublicGuidePage: React.FC<PublicGuidePageProps> = ({
     TEMPLATE_CATALOG[0];
 
   const allGuideLinks: { slug: PublicGuideSlug; label: string }[] = [
+    { slug: 'guias', label: 'Ver todos os 10 Guias de Currículo' },
     { slug: 'modelos-de-curriculo', label: '5 Modelos de Currículo A4' },
-    { slug: 'curriculo-primeiro-emprego', label: 'Currículo Primeiro Emprego' },
-    { slug: 'curriculo-sem-experiencia', label: 'Currículo Sem Experiência' },
     { slug: 'como-fazer-um-curriculo', label: 'Como Fazer um Currículo' },
+    { slug: 'objetivo-profissional-curriculo', label: 'Objetivo Profissional (30 Exemplos)' },
+    { slug: 'curriculo-primeiro-emprego', label: 'Currículo Primeiro Emprego' },
+    { slug: 'curriculo-jovem-aprendiz', label: 'Currículo Jovem Aprendiz' },
+    { slug: 'curriculo-para-estagio', label: 'Currículo para Estágio' },
+    { slug: 'curriculo-sem-experiencia', label: 'Currículo Sem Experiência' },
+    { slug: 'curriculo-ats', label: 'Currículo Compatível com ATS' },
+    { slug: 'erros-no-curriculo', label: 'O Que Não Colocar no Currículo' },
+    { slug: 'como-enviar-curriculo-email-whatsapp', label: 'Enviar por E-mail e WhatsApp' },
     { slug: 'curriculo-profissional', label: 'Currículo Profissional em PDF' },
   ];
 
@@ -323,9 +330,12 @@ export const PublicGuidePage: React.FC<PublicGuidePageProps> = ({
                       const isCurrent = link.slug === slug;
                       return (
                         <li key={link.slug}>
-                          <button
-                            type="button"
-                            onClick={() => onNavigateToRoute(link.slug)}
+                          <a
+                            href={`/${link.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigateToRoute(link.slug);
+                            }}
                             aria-current={isCurrent ? 'page' : undefined}
                             className={`w-full py-3 flex items-center justify-between text-left text-xs sm:text-sm transition-colors ${
                               isCurrent
@@ -335,7 +345,7 @@ export const PublicGuidePage: React.FC<PublicGuidePageProps> = ({
                           >
                             <span>{link.label}</span>
                             <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          </button>
+                          </a>
                         </li>
                       );
                     })}

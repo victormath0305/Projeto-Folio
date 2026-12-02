@@ -49,8 +49,8 @@ export const SITE_CONFIG = deepFreeze({
   siteUrl: String(rawSiteUrl).replace(/\/+$/, ''),
   /** Indica se o domínio foi definido explicitamente via variável de ambiente */
   isCustomDomainConfigured: Boolean(env.VITE_SITE_URL),
-  /** Canal oficial de contato (vazio até definição pelo proprietário) */
-  contactEmail: (env.VITE_CONTACT_EMAIL || '').trim(),
+  /** Canal oficial de contato */
+  contactEmail: (env.VITE_CONTACT_EMAIL || 'vitormatheus281@gmail.com').trim(),
   /** ID de mensuração do Google Analytics 4 (vazio por padrão — sem IDs fictícios) */
   gaMeasurementId: (env.VITE_GA_MEASUREMENT_ID || '').trim(),
   /** Token de verificação do Google Search Console (vazio por padrão) */

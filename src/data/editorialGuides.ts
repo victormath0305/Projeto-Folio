@@ -1,5 +1,6 @@
-import { PublicGuideSlug } from '../services/seoService';
+import { EditorialArticleSlug } from '../services/seoService';
 import { ResumeTemplateId } from '../types/resume';
+import { ADDITIONAL_EDITORIAL_GUIDES } from './additionalEditorialGuides';
 
 export interface GuideArticleBlock {
   index: string;
@@ -10,7 +11,7 @@ export interface GuideArticleBlock {
 }
 
 export interface EditorialGuideData {
-  slug: Exclude<PublicGuideSlug, 'modelos-de-curriculo'>;
+  slug: EditorialArticleSlug;
   issueNumber: string;
   kicker: string;
   h1Title: string;
@@ -29,10 +30,7 @@ export interface EditorialGuideData {
   faqItems: { question: string; answer: string }[];
 }
 
-export const EDITORIAL_GUIDES: Record<
-  Exclude<PublicGuideSlug, 'modelos-de-curriculo'>,
-  EditorialGuideData
-> = {
+export const EDITORIAL_GUIDES: Record<EditorialArticleSlug, EditorialGuideData> = {
   'curriculo-primeiro-emprego': {
     slug: 'curriculo-primeiro-emprego',
     issueNumber: 'CADERNO EDITORIAL N° 01 · INÍCIO DE CARREIRA',
@@ -404,4 +402,8 @@ export const EDITORIAL_GUIDES: Record<
       },
     ],
   },
+  ...ADDITIONAL_EDITORIAL_GUIDES,
 };
+
+export const EDITORIAL_GUIDE_LIST: EditorialGuideData[] =
+  Object.values(EDITORIAL_GUIDES);

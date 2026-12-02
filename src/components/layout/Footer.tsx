@@ -40,6 +40,11 @@ export const Footer: React.FC<FooterProps> = ({
       path: '/curriculo-profissional',
       label: 'Currículo profissional para imprimir em PDF',
     },
+    {
+      slug: 'guias',
+      path: '/guias',
+      label: 'Central de Guias (10 Manuais Práticos)',
+    },
   ];
 
   const handleSeoLinkClick = (

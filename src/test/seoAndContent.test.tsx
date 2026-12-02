@@ -124,7 +124,9 @@ describe('FOLIO — Fases 05 e 06: SEO Técnico, Páginas Legais, Segurança e F
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('button', { name: /Currículo Sem Experiência/i })
+      within(
+        screen.getByRole('navigation', { name: /Guias editoriais relacionados/i })
+      ).getByRole('link', { name: /Currículo Sem Experiência/i })
     );
     expect(
       screen.getByRole('heading', {
@@ -134,7 +136,9 @@ describe('FOLIO — Fases 05 e 06: SEO Técnico, Páginas Legais, Segurança e F
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('button', { name: /Como Fazer um Currículo/i })
+      within(
+        screen.getByRole('navigation', { name: /Guias editoriais relacionados/i })
+      ).getByRole('link', { name: /Como Fazer um Currículo/i })
     );
     expect(
       screen.getByRole('heading', {
@@ -144,7 +148,9 @@ describe('FOLIO — Fases 05 e 06: SEO Técnico, Páginas Legais, Segurança e F
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('button', { name: /Currículo Profissional em PDF/i })
+      within(
+        screen.getByRole('navigation', { name: /Guias editoriais relacionados/i })
+      ).getByRole('link', { name: /Currículo Profissional em PDF/i })
     );
     expect(
       screen.getByRole('heading', {
@@ -154,7 +160,9 @@ describe('FOLIO — Fases 05 e 06: SEO Técnico, Páginas Legais, Segurança e F
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('button', { name: /Currículo Primeiro Emprego/i })
+      within(
+        screen.getByRole('navigation', { name: /Guias editoriais relacionados/i })
+      ).getByRole('link', { name: /Currículo Primeiro Emprego/i })
     );
     const startButtons = screen.getAllByRole('button', {
       name: /Criar currículo de primeiro emprego grátis/i,
@@ -225,7 +233,7 @@ describe('FOLIO — Fases 05 e 06: SEO Técnico, Páginas Legais, Segurança e F
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Canal direto de e-mail em estruturação/i)
+      screen.getByRole('link', { name: /vitormatheus281@gmail\.com/i })
     ).toBeInTheDocument();
     expect(screen.queryByText(/VITE_CONTACT_EMAIL/i)).not.toBeInTheDocument();
   });

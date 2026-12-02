@@ -267,11 +267,14 @@ export const PublicModelsPage: React.FC<PublicModelsPageProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {relatedGuides.map((g) => (
-              <button
+              <a
                 key={g.slug}
-                type="button"
-                onClick={() => onNavigateToRoute(g.slug)}
-                className="group text-left border border-ink bg-ivory p-4 transition-all hover:bg-ink hover:text-ivory"
+                href={`/${g.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToRoute(g.slug);
+                }}
+                className="group block text-left border border-ink bg-ivory p-4 transition-all hover:bg-ink hover:text-ivory"
               >
                 <div className="font-mono text-xs text-vermilion mb-1">
                   CADERNO {g.number}
@@ -283,7 +286,7 @@ export const PublicModelsPage: React.FC<PublicModelsPageProps> = ({
                   <span>Ler guia completo</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </section>

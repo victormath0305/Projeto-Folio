@@ -112,10 +112,10 @@ export const Header: React.FC<HeaderProps> = ({
 
             {onNavigateToRoute && (
               <a
-                href="/como-fazer-um-curriculo"
+                href="/guias"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigateToRoute('como-fazer-um-curriculo');
+                  onNavigateToRoute('guias');
                 }}
                 className="group relative py-1 text-sm font-medium text-ink transition-colors hover:text-vermilion"
               >
@@ -186,11 +186,11 @@ export const Header: React.FC<HeaderProps> = ({
             ))}
             {onNavigateToRoute && (
               <a
-                href="/como-fazer-um-curriculo"
+                href="/guias"
                 onClick={(e) => {
                   e.preventDefault();
                   setMobileMenuOpen(false);
-                  onNavigateToRoute('como-fazer-um-curriculo');
+                  onNavigateToRoute('guias');
                 }}
                 className="flex items-center justify-between py-3.5 text-base font-medium text-ink hover:text-vermilion"
               >
